@@ -60,8 +60,7 @@ Keep the focused index in your data. Scroll the row with a transform, then focus
 
 ```js
 function select(index) {
-  list.show(index);                       // virtual-list.js in the tv-performance skill
-  focus.focus(list.nodeAt(index));
+  list.focus(index);                      // virtual-list.js in the tv-performance skill
 }
 ```
 

@@ -49,7 +49,7 @@ test('.agents/skills points to the canonical skills and copies nothing', () => {
 });
 
 test('SKILL.md files exist only in skills/ and as template', () => {
-  assert.deepEqual(walk().filter((file) => file.endsWith('SKILL.md') && !file.startsWith('skills/')), ['templates/skill/SKILL.md']);
+  assert.deepEqual(walk().filter((file) => path.basename(file) === 'SKILL.md' && !file.startsWith('skills/')), ['templates/skill/SKILL.md']);
 });
 
 test('YAML files of GitHub parse', () => {
@@ -71,6 +71,7 @@ test('platform templates are valid', () => {
   assert.doesNotMatch(app.id, /^com\.(palm|webos|lge|palmdts)/);
   assert.equal(app.type, 'web');
   assert.equal(app.disableBackHistoryAPI, true);
+  assert.ok(Array.isArray(app.requiredACG), 'mandatory from webOS TV 27, also when it is empty');
   const config = read('templates/tizen/config.xml');
   assert.match(config, /required_version="\d+\.\d+"/);
   assert.match(config, /<tizen:profile name="tv-samsung"\/>/);

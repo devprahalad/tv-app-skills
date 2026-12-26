@@ -67,6 +67,7 @@ LG has no such switch: its keyboard cannot be disabled. The box pattern works on
 - Return early while an input has focus. Do not call `preventDefault()` on its keydown or keypress.
 - Do not validate or search on keydown. Use `input`, with a delay of about 300 ms for search.
 - Left and right belong to the caret while the user is typing.
+- Digits belong to the text. Switch channel numbers and other shortcuts off until Done, Cancel or Back.
 
 ## Make typing rare
 

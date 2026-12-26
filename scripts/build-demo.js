@@ -41,7 +41,7 @@ const PLATFORMS = {
     before: fs.existsSync(LG_LIBRARY) ? ['vendor/webOSTV.js'] : [],
     manifest(out) {
       const info = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates/webos/appinfo.json'), 'utf8'));
-      Object.assign(info, { id: 'com.example.tvappskills.demo', title: 'TV App Skills Demo', version });
+      Object.assign(info, { id: 'com.example.tvappskills.demo', title: 'TV App Skills Demo', version, requiredACG: ['network.query'] });
       fs.writeFileSync(path.join(out, 'appinfo.json'), `${JSON.stringify(info, null, 2)}\n`);
       fs.copyFileSync(path.join(DEMO, 'icons/icon-80.png'), path.join(out, info.icon));
       fs.copyFileSync(path.join(DEMO, 'icons/icon-130.png'), path.join(out, info.largeIcon));

@@ -18,7 +18,7 @@ see which one, and every key press either moves focus, activates it, or goes bac
 
 | Fact | Source |
 |---|---|
-| Samsung **Exit** must not be registered or intercepted, and no popup may appear on it. Put the "leave the app?" popup on **Back at the home screen**. | [Samsung FAQ, Q4][s-faq] |
+| Samsung **Exit** must not be registered or intercepted, and no popup may appear on it. The "leave the app?" popup belongs on **Back at the home screen**. See [Asked for a popup on Exit?](#asked-for-a-popup-on-exit) | [Samsung FAQ, Q4][s-faq] |
 | Back is `10009` on Samsung and `461` on LG. | [Samsung keys][s-keys], [LG keys][l-keys] |
 | Only arrows, Enter and Back arrive on Samsung by default. All other keys need `tizen.tvinputdevice.registerKey(name)` and the privilege `http://tizen.org/privilege/tv.inputdevice`. | [Samsung keys][s-keys] |
 | A registered key loses its system behaviour. Registering `VolumeUp` disables the volume control. | [Samsung FAQ][s-faq] |
@@ -87,6 +87,14 @@ focus.focusFirst();
 If the page has text fields, let the form handle its keys first and return without `preventDefault()`:
 `if (form.handleAction(action)) { return; }`. See [references/text-input.md](references/text-input.md).
 
+## Asked for a popup on Exit?
+
+This is a common request, and Samsung rejects apps that do it. Deliver this instead:
+
+1. The popup on **Back at the home screen**. On the Smart Remote it is the same button: a short press is Back, a long press is Exit.
+2. Code without any Exit handling. No option such as `POPUP_ON_EXIT` either: one forgotten switch in a store build means a rejected app.
+3. One sentence that explains the change, with the [link][s-faq].
+
 ## How to approach a task
 
 1. Find the existing keydown listeners. There should be one on `document`. Several listeners are the
@@ -102,7 +110,7 @@ If the page has text fields, let the form handle its keys first and return witho
 
 | ID | Rule |
 |---|---|
-| TVS-RF-001 | Never register or handle Samsung Exit (10182). |
+| TVS-RF-001 | The code contains no `registerKey('Exit')` and no handler for 10182, also not behind a flag. |
 | TVS-RF-002 | Handle both Back codes: 10009 and 461. On LG set `disableBackHistoryAPI` or use the history API, not both. |
 | TVS-RF-003 | Back closes the newest layer first: keyboard, dialog, player overlay, page, then the root behaviour. |
 | TVS-RF-004 | After a dialog closes or a page returns, focus goes back to the element that had it. |

@@ -4,7 +4,7 @@ Last verified: 2026-12-26. Some forms are visible only after signing in to Selle
 
 ## What you submit
 
-- [ ] IPK file
+- [ ] IPK file, with `requiredACG` in `appinfo.json`
 - [ ] Icons: 80 x 80 (`icon`) and 130 x 130 (`largeIcon`) in the package, 400 x 400 for the store
 - [ ] Screenshots of the real app, as described in the form
 - [ ] UX scenario document (LG's template)

@@ -31,7 +31,7 @@ Samsung: `config.xml` needs
 <tizen:privilege name="http://developer.samsung.com/privilege/network.public"/>
 ```
 
-LG: include `webOSTV.js`.
+LG: include `webOSTV.js`, and add `"requiredACG": ["network.query"]` to `appinfo.json`. It is mandatory from webOS TV 27.
 
 ## Explanation
 

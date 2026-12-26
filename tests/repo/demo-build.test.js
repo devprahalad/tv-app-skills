@@ -44,6 +44,7 @@ test('manifests come from the templates with the version of the project', () => 
   const { version } = JSON.parse(read('package.json'));
   const app = JSON.parse(fs.readFileSync(path.join(out, 'webos/appinfo.json'), 'utf8'));
   assert.equal(app.version, version);
+  assert.deepEqual(app.requiredACG, ['network.query'], 'network-monitor.js asks the connection manager');
   assert.match(fs.readFileSync(path.join(out, 'tizen/config.xml'), 'utf8'), new RegExp(` version="${version}"`));
   for (const icon of [app.icon, app.largeIcon]) assert.ok(fs.existsSync(path.join(out, 'webos', icon)));
   assert.ok(fs.existsSync(path.join(out, 'tizen/icon.png')));

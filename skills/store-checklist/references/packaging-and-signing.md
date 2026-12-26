@@ -87,7 +87,8 @@ Samsung also publishes its own [agent skills for the SDK](https://github.com/Sam
   "icon": "icon.png",
   "largeIcon": "largeIcon.png",
   "resolution": "1920x1080",
-  "disableBackHistoryAPI": true
+  "disableBackHistoryAPI": true,
+  "requiredACG": []
 }
 ```
 
@@ -97,6 +98,18 @@ Samsung also publishes its own [agent skills for the SDK](https://github.com/Sam
 | `version` | three numbers |
 | `icon`, `largeIcon` | PNG, 80 x 80 and 130 x 130 |
 | `disableBackHistoryAPI` | `true` if the app handles key 461 itself |
+| `requiredACG` | permission groups for Luna calls; `[]` if there are none. Mandatory from webOS TV 27 |
+
+| Luna service | Group |
+|---|---|
+| `com.palm.connectionmanager` `getStatus` (used by `network-monitor.js`) | `network.query` |
+| `com.webos.service.sm` `deviceid/getIDs` | `deviceinfo.query` |
+| `com.webos.service.drm` | `drm.operation`, `drm.query` |
+| `com.webos.settingsservice` `getSystemSettings` | `settings.query` |
+| `com.webos.applicationManager` `launch` | `application.launcher` |
+
+The complete list is in LG's [ACG guide](https://webostv.developer.lge.com/develop/guides/acg-guide). If a group is missing, the TV
+answers `Denied method call "…"`. webOS TV 26 checks the groups only if the field is there, and webOS TV 25 and older never do, so test on a new TV.
 
 ## LG: build, install, start
 
@@ -132,5 +145,6 @@ ar t com.example.mytvapp_1.0.0_all.ipk
 - https://developer.samsung.com/smarttv/develop/getting-started/using-sdk/tv-device.html
 - https://developer.samsung.com/smarttv/develop/faq/application-installation.html
 - https://webostv.developer.lge.com/develop/references/appinfo-json
+- https://webostv.developer.lge.com/develop/guides/acg-guide
 - https://webostv.developer.lge.com/develop/tools/cli-introduction
 - https://webostv.developer.lge.com/develop/getting-started/developer-mode-app

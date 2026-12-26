@@ -27,6 +27,7 @@ Never state that an app "will pass". You can only report what was checked and wh
 | Samsung: packages with partner or platform privileges you do not have fail in the automatic pre-test. | [Launch checklist][s-launch] |
 | Samsung: apps for the EU (except Bulgaria) need a declaration of conformity for the European Accessibility Act, and a company registration number for the DSA. | [Seller Office][s-info] |
 | LG: **the self-checklist is mandatory.** Missing or thin answers lead to rejection without a test. A wrong "N/A" does too. | [LG checklist][l-check] |
+| LG: from **webOS TV 27** every app needs `"requiredACG"` in `appinfo.json`, also apps without Luna calls (`[]`). Seller Lounge rejects the upload without it. webOS TV 26 already enforces the list if it is there. | [ACG guide][l-acg] |
 | LG: the app ID can never be changed after the first submission. | [appinfo.json][l-appinfo] |
 | LG: Back on the first page must lead to the Home screen on webOS TV 23 to 25. | [LG checklist][l-check] |
 | LG: every change needs a new approval, also a small one. | [LG approval][l-appr] |
@@ -50,6 +51,7 @@ Never state that an app "will pass". You can only report what was checked and wh
 | Network loss shows a message | `addNetworkStateChangeListener`, `offline`, connection manager |
 | Samsung: screen saver off only during playback | `setScreenSaver` |
 | Every used API has its privilege, and no privilege is unused | `tizen.`, `webapis.`, `<tizen:privilege` |
+| LG: each `luna://` call has its group in `requiredACG` | `luna://`, `webOS.service.request` |
 | No secrets in the package | `password`, `passwd`, `token`, `BEGIN RSA PRIVATE KEY`, `.p12`, `.pem` |
 | No test servers, debug panels or `console.log` of user data | `staging`, `localhost`, `debugger` |
 | Only `https` addresses | `http://` outside of privilege and namespace names |
@@ -86,4 +88,5 @@ longer than the technical work, so start with them. Samsung's rollout of an upda
 [s-launch]: https://developer.samsung.com/tv-seller-office/checklists-for-distribution/launch-checklist.html
 [l-check]: https://webostv.developer.lge.com/distribute/app-self-checklist
 [l-appr]: https://webostv.developer.lge.com/distribute/app-approval-process
+[l-acg]: https://webostv.developer.lge.com/develop/guides/acg-guide
 [l-appinfo]: https://webostv.developer.lge.com/develop/references/appinfo-json

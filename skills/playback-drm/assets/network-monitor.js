@@ -8,7 +8,7 @@
  *
  * Samsung  needs http://developer.samsung.com/privilege/network.public in config.xml
  *          https://developer.samsung.com/smarttv/develop/guides/fundamentals/checking-network-status.html
- * LG       needs webOSTV.js for webOS.service.request
+ * LG       needs webOSTV.js for webOS.service.request, and "requiredACG": ["network.query"] in appinfo.json
  *          https://webostv.developer.lge.com/develop/references/connection-manager
  *
  * "Online" means the TV has a connection. Your API can still be down, so handle request errors too.
