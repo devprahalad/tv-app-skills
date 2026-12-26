@@ -1,0 +1,79 @@
+/* No grid, no gap, no custom properties: works on every supported engine. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #11161c; color: #f3efe6; font-family: "SamsungOneUI", "LG Smart UI", "Helvetica Neue", Arial, sans-serif; font-size: 30px; line-height: 1.4; }
+html.playing, .playing body { background: transparent; } /* AVPlay draws behind the page */
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; border: 0; background: #26303b; padding: 16px 36px; margin-right: 24px; border-radius: 4px; }
+:focus { outline: none; }
+button:focus, .field:focus { background: #f3efe6; color: #11161c; }
+h1 { font-size: 64px; line-height: 1.15; font-weight: 700; margin-bottom: 24px; }
+h2 { font-size: 40px; font-weight: 700; }
+
+.page { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; padding: 60px 96px; }
+
+/* Home */
+.menu { height: 72px; }
+.menu button { float: left; background: transparent; }
+.menu button:focus { background: #f3efe6; }
+.brand { float: left; width: 80px; height: 72px; margin-right: 48px; padding-top: 14px; }
+.brand i { float: left; width: 16px; height: 44px; background: #f3efe6; }
+.brand i + i { background: #f2c14e; }
+.brand i + i + i { background: #3fa7a3; }
+.brand i + i + i + i { background: #d1495b; }
+.brand i + i + i + i + i { background: #3d5a80; }
+.rails { position: absolute; left: 0; top: 168px; width: 1920px; height: 912px; overflow: hidden; }
+.rails-track { position: relative; height: 912px; -webkit-transition: -webkit-transform 220ms ease-out; transition: transform 220ms ease-out; }
+.rail { position: absolute; left: 0; width: 1920px; height: 448px; }
+.rail h2 { font-size: 32px; padding-left: 96px; height: 56px; }
+.rail-view { position: absolute; left: 88px; top: 56px; width: 1832px; height: 376px; overflow: hidden; }
+.rail-track { position: relative; height: 376px; -webkit-transition: -webkit-transform 180ms ease-out; transition: transform 180ms ease-out; }
+.repeating .rails-track, .repeating .rail-track { -webkit-transition: none; transition: none; }
+.card { position: absolute; top: 0; width: 236px; height: 376px; padding: 8px; }
+.card img { display: block; width: 220px; height: 308px; background: #26303b; }
+.card span { display: block; height: 44px; line-height: 44px; font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
+.card:focus { background: #f3efe6; color: #11161c; }
+
+/* Details */
+.details-poster { position: absolute; left: 96px; top: 140px; width: 550px; height: 770px; background: #26303b; }
+.details-text { position: absolute; left: 740px; top: 220px; width: 1000px; }
+.meta { color: #f2c14e; margin-bottom: 24px; }
+.buttons { margin-top: 48px; }
+
+/* Guide */
+.guide-hours { position: relative; height: 48px; margin-left: 220px; font-size: 26px; color: #b9c2cc; }
+.guide-hours span { position: absolute; top: 0; }
+.guide-view { width: 1728px; height: 720px; overflow: hidden; }
+.guide-track { position: relative; height: 720px; }
+.guide-row { position: absolute; left: 0; width: 1728px; height: 90px; }
+.guide-channel { position: absolute; left: 0; top: 0; width: 212px; height: 82px; line-height: 82px; padding-left: 16px; background: #1b232c; font-size: 26px; }
+.guide-cells { position: absolute; left: 220px; top: 0; width: 1508px; height: 90px; overflow: hidden; }
+.programme { position: absolute; top: 0; height: 82px; line-height: 82px; padding: 0 16px; background: #26303b; border-right: 4px solid #11161c; font-size: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.programme.focused { background: #f3efe6; color: #11161c; }
+.guide-info { margin-top: 12px; height: 44px; color: #f2c14e; }
+
+/* Sign in: in the upper half, because the keyboard covers the lower half */
+.field { width: 900px; height: 88px; margin-bottom: 20px; background: #26303b; border-radius: 4px; padding: 14px 24px; }
+.field label { display: inline-block; width: 200px; }
+.field input { width: 600px; height: 60px; font: inherit; color: inherit; background: transparent; border: 0; border-bottom: 3px solid #b9c2cc; }
+.field input:focus { border-bottom-color: #f2c14e; }
+.message { margin-top: 24px; color: #f2c14e; }
+
+/* Player */
+#video, #av-player { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#video { display: none; background: #000; }
+.playing #video { display: block; }
+.controls { position: absolute; left: 0; bottom: 0; width: 1920px; padding: 48px 96px 60px; background: rgba(17, 22, 28, 0.88); }
+.controls-hidden .controls { opacity: 0; }
+.progress { height: 10px; background: #4a5663; margin: 24px 0 12px; }
+#player-bar { width: 0; height: 10px; background: #f2c14e; }
+.times { height: 42px; }
+#player-length { float: right; }
+.player .buttons { margin-top: 16px; }
+.spinner { position: absolute; left: 910px; top: 490px; width: 100px; height: 100px; border: 10px solid #4a5663; border-top-color: #f2c14e; border-radius: 50%; -webkit-animation: turn 1s linear infinite; animation: turn 1s linear infinite; }
+@-webkit-keyframes turn { to { -webkit-transform: rotate(360deg); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+
+/* Dialog and notice */
+.dialog { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: rgba(17, 22, 28, 0.8); }
+.dialog-box { position: absolute; left: 510px; top: 380px; width: 900px; padding: 48px; background: #1b232c; border-top: 6px solid #f2c14e; }
+.notice { position: absolute; right: 96px; top: 60px; padding: 16px 32px; background: #f2c14e; color: #11161c; }
