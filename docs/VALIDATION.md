@@ -7,7 +7,7 @@ Date: 2026-12-26. Computer: Linux, Node.js 22.24.0. **No part of this project ha
 | Check | Result |
 |---|---|
 | Unit tests of the 17 modules, `npm run test:unit` | 177 of 177 passed |
-| Repository tests, `npm run test:repo`: metadata, links, ES5 syntax and APIs, manifests, installer, secrets | 195 of 195 passed |
+| Repository tests, `npm run test:repo`: metadata, links, ES5 syntax and APIs, manifests, installer, secrets | 195 passed, 2 skipped on purpose: `polyfills.js` and `capabilities.js` have to mention newer APIs |
 | The same tests with Node.js 24 | passed |
 | Browser tests, `npm run test:browser`: modules, printed code, demo app at 1920 × 1080 in Chromium | 20 of 20 passed |
 | `claude plugin validate --strict .`, Claude Code 2.1.358 | passed |
