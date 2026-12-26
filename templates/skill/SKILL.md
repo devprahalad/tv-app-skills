@@ -19,7 +19,7 @@ Only facts that agents and developers really get wrong. Each has an official sou
 
 | Fact | Source |
 |---|---|
-| <fact, with platform and version> | [Name of the page](https://developer.samsung.com/smarttv/develop.html) |
+| <fact, with platform and version> | [Name of the page](https://developer.samsung.com/smarttv/develop/guides/fundamentals/configuring-tv-applications.html) |
 
 ## Use the tested modules
 
