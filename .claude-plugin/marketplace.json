@@ -1,0 +1,17 @@
+{
+  "name": "tv-app-skills",
+  "description": "Skills for Samsung Tizen TV and LG webOS TV web app development.",
+  "owner": {
+    "name": "Prahalad Singh Ranawat",
+    "email": "dev.prahaladsingh@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "tv-app-skills",
+      "source": "./",
+      "description": "Remote focus, playback and DRM, legacy TV support, performance and store submission for Tizen TV and webOS TV web apps.",
+      "category": "development",
+      "keywords": ["smart-tv", "tizen", "webos", "ott"]
+    }
+  ]
+}

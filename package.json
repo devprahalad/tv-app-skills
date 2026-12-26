@@ -1,0 +1,31 @@
+{
+  "name": "tv-app-skills",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent skills for building Samsung Tizen TV and LG webOS TV web apps: remote focus, playback and DRM, legacy support, performance and store submission.",
+  "license": "MIT",
+  "author": "Prahalad Singh Ranawat <dev.prahaladsingh@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devprahalad/tv-app-skills.git"
+  },
+  "homepage": "https://github.com/devprahalad/tv-app-skills#readme",
+  "bugs": "https://github.com/devprahalad/tv-app-skills/issues",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/unit/*.test.js tests/repo/*.test.js",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:repo": "node --test tests/repo/*.test.js",
+    "test:browser": "node --test tests/browser/*.test.js",
+    "check:links": "node scripts/check-links.js",
+    "check:links:online": "node scripts/check-links.js --online",
+    "build:demo": "node scripts/build-demo.js",
+    "install:skills": "node scripts/install-skills.js"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0",
+    "yaml": "^2.7.0"
+  }
+}

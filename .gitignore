@@ -1,0 +1,11 @@
+node_modules/
+dist/
+evals/results/
+*.wgt
+*.ipk
+*.p12
+*.pem
+*.log
+.DS_Store
+.env
+examples/demo-app/vendor/
