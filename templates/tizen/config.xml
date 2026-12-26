@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Samsung Tizen TV web app. Replace every "example" value.
+  Fields: https://developer.samsung.com/smarttv/develop/guides/fundamentals/configuring-tv-applications.html
+-->
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="https://example.com/mytvapp" version="1.0.0" viewmodes="maximized">
+  <!-- Package ID (10 characters) and application ID never change after the first release. -->
+  <tizen:application id="AbCdEfGhIj.MyTvApp" package="AbCdEfGhIj" required_version="4.0"/>
+  <tizen:profile name="tv-samsung"/>
+  <!-- Must equal the title of the default language in Seller Office. -->
+  <name>My TV App</name>
+  <content src="index.html"/>
+  <icon src="icon.png"/>
+  <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+
+  <!-- Only your own servers. -->
+  <access origin="https://api.example.com" subdomains="true"/>
+
+  <!-- Remove every privilege that the app does not use. -->
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+  <tizen:privilege name="http://developer.samsung.com/privilege/network.public"/>
+  <!-- Only for protected content with AVPlay:
+  <tizen:privilege name="http://developer.samsung.com/privilege/drmplay"/>
+  -->
+</widget>

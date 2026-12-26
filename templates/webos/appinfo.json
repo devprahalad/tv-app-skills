@@ -1,0 +1,12 @@
+{
+  "id": "com.example.mytvapp",
+  "version": "1.0.0",
+  "vendor": "Example Company",
+  "type": "web",
+  "main": "index.html",
+  "title": "My TV App",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true
+}
