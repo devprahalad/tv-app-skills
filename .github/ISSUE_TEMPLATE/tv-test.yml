@@ -1,0 +1,35 @@
+name: TV test report
+description: You ran a module or the demo app on a TV.
+title: 'TV test: '
+labels: [tv-test]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model and year
+      placeholder: Samsung QE55Q60, 2020
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Platform version and firmware
+      placeholder: Tizen 5.5, firmware 2401
+    validations:
+      required: true
+  - type: input
+    id: what
+    attributes:
+      label: What did you test?
+      placeholder: Demo app 1.0.0, player page
+    validations:
+      required: true
+  - type: textarea
+    id: works
+    attributes:
+      label: What works?
+  - type: textarea
+    id: fails
+    attributes:
+      label: What does not work?
+      description: Error message, steps, how often. Please no serial number or device ID.

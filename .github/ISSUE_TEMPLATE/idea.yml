@@ -1,0 +1,16 @@
+name: Idea
+description: A new topic, module or example.
+title: 'Idea: '
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Which problem do you have today?
+      description: A request that an agent answered badly is the best description.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would help?

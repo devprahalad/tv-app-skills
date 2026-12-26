@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/devprahalad/tv-app-skills/security/advisories/new
+    about: Please report it privately.
+  - name: Samsung developer forum
+    url: https://forum.developer.samsung.com/
+    about: Questions about the platform or your submission.
+  - name: LG webOS TV forum
+    url: https://forum.webostv.developer.lge.com/
+    about: Questions about the platform or your submission.

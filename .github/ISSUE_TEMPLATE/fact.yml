@@ -1,0 +1,25 @@
+name: Wrong or outdated fact
+description: Something in a skill does not match the platform.
+title: 'Fact: '
+labels: [fact]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      placeholder: skills/playback-drm/references/drm.md, table "Samsung"
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What is correct?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Link to official documentation, or model, firmware and date of your own test.
+    validations:
+      required: true
